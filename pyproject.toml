@@ -12,3 +12,6 @@ requires-python = ">=3.10"
 authors = [{ name = "MrSmarty0" }, { name = "Xanderca" }]
 keywords = ["bluestacks", "emulator", "memory", "windows", "python", "ctypes"]
 dependencies = []
+
+[project.scripts]
+bluestacks-rpm-wpm = "bluestacks_rpm_wpm.cli:main"

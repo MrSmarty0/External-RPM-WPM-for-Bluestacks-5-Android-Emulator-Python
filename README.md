@@ -69,9 +69,12 @@ External-RPM-WPM-for-Bluestacks-5-Android-Emulator-Python/
 ├── LICENSE
 ├── README.md
 ├── pyproject.toml
+├── main.py                     # Standalone CLI / PyInstaller EXE entrypoint
+├── build_exe.ps1               # Build script for standalone bluestacks-rpm-wpm.exe
 ├── bluestacks_rpm_wpm/
 │   ├── __init__.py             # Public package exports
 │   ├── bluestacks.py           # Guest task, CR3, module enumeration & RPM/WPM API
+│   ├── cli.py                  # Interactive REPL & CLI flags (--read-u32, --write-u32, etc.)
 │   ├── kernel_structs.py       # Linux/Android guest struct offsets & VA->PA helpers
 │   └── memory_engine.py        # Pure ctypes Win32 MemoryEngine & page-table walker
 ├── examples/
@@ -103,7 +106,28 @@ python -m unittest discover -s tests -v
 # Run example as Administrator (auto-detect package, or pass package name)
 python examples/basic_rpm_wpm.py
 python examples/basic_rpm_wpm.py com.dts.freefireth
+
+# Run interactive CLI / REPL
+python main.py
+python main.py -p com.dts.freefireth -m libil2cpp.so
+
+# Build standalone Windows x64 .exe (PyInstaller, UAC admin manifest)
+pip install pyinstaller
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build_exe.ps1
+.\dist\bluestacks-rpm-wpm.exe
 ```
+
+### Standalone `.exe` Usage
+
+Download `bluestacks-rpm-wpm.exe` from [Releases](https://github.com/MrSmarty0/External-RPM-WPM-for-Bluestacks-5-Android-Emulator-Python/releases/latest) or build it locally with `build_exe.ps1`:
+
+- **Double-click** `bluestacks-rpm-wpm.exe` -> attaches to `HD-Player.exe` and opens an interactive shell (`mod`, `r32`, `r64`, `rf32`, `rb`, `w32`, `wf32`, `wb`, `status`, `clear`, `exit`).
+- **CLI mode:**
+  ```powershell
+  bluestacks-rpm-wpm.exe -p auto -m libil2cpp.so --no-interactive
+  bluestacks-rpm-wpm.exe --read-u32 0x70000000
+  bluestacks-rpm-wpm.exe --write-u32 0x70000000 0x12345678
+  ```
 
 ---
 
