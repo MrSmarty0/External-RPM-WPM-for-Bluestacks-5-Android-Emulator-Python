@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bluestacks-rpm-wpm"
+version = "0.1.0"
+description = "Pure Python (ctypes) external Read/Write Process Memory (RPM/WPM) bridge for BlueStacks 5 Android Emulator"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "MrSmarty0" }, { name = "Xanderca" }]
+keywords = ["bluestacks", "emulator", "memory", "windows", "python", "ctypes"]
+dependencies = []
